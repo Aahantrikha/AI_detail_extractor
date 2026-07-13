@@ -1,0 +1,44 @@
+# ─── Dataset ──────────────────────────────────────────────────────────────
+dataset_path: "data/cuad_contracts"
+max_contracts: 50
+
+# ─── Output ───────────────────────────────────────────────────────────────
+output_dir: "output"
+output_format: "csv"          # "csv" or "json"
+
+# ─── Chunking ─────────────────────────────────────────────────────────────
+chunking:
+  chunk_size_tokens: 3000
+  overlap_tokens: 200
+
+# ─── LLM Client ───────────────────────────────────────────────────────────
+llm:
+  provider: "gemini"
+  model_name: "gemini-flash-lite-latest"
+  fallback_provider: "ollama"
+  fallback_model_name: "llama3"
+  temperature: 0.0
+  max_output_tokens: 4096
+  timeout_s: 120
+  max_retries: 3
+  backoff_s: 5.0
+  few_shot_examples:
+    - input: |
+        "Either party may terminate this Agreement upon thirty (30) days written notice to the other party."
+      output: |
+        {
+          "termination_clause": "Either party may terminate this Agreement upon thirty (30) days written notice to the other party.",
+          "confidentiality_clause": "",
+          "liability_clause": ""
+        }
+
+# ─── Semantic Search (optional) ───────────────────────────────────────────
+embedding:
+  enabled: true
+  model_name: "all-MiniLM-L6-v2"
+  index_path: "output/semantic_index"
+  top_k: 5
+  min_similarity_threshold: 0.30
+
+# ─── Logging ──────────────────────────────────────────────────────────────
+log_level: "INFO"
